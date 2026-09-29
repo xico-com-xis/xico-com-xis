@@ -15,9 +15,6 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Add theme toggle (optional)
     addThemeToggle();
-    
-    // Add show more projects functionality
-    addShowMoreProjects();
 });
 
 function addSmoothScrolling() {
@@ -232,37 +229,3 @@ function addLazyLoading() {
 addLoadingState();
 handleImageErrors();
 
-function addShowMoreProjects() {
-    const showMoreBtn = document.getElementById('show-more-projects');
-    const hiddenProjects = document.querySelectorAll('.hidden-project');
-    const showText = showMoreBtn.querySelector('.show-text');
-    const hideText = showMoreBtn.querySelector('.hide-text');
-    
-    if (!showMoreBtn) return; // Exit if button doesn't exist
-    
-    let isExpanded = false;
-    
-    showMoreBtn.addEventListener('click', function() {
-        isExpanded = !isExpanded;
-        
-        if (isExpanded) {
-            // Show hidden projects
-            hiddenProjects.forEach(project => {
-                project.classList.add('show');
-            });
-            
-            // Update button text
-            showText.style.display = 'none';
-            hideText.style.display = 'inline';
-        } else {
-            // Hide projects
-            hiddenProjects.forEach(project => {
-                project.classList.remove('show');
-            });
-            
-            // Update button text
-            showText.style.display = 'inline';
-            hideText.style.display = 'none';
-        }
-    });
-}
